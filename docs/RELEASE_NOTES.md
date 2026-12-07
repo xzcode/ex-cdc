@@ -1,6 +1,10 @@
-# EX CDC 0.1.0-rc.3
+# EX CDC 0.1.0-rc.4
 
 This release candidate delivers the M1–M9 single-node EX CDC implementation with MySQL, MariaDB, MongoDB, PostgreSQL, ClickHouse and optional Kafka endpoints, plus an English/Simplified Chinese management UI.
+
+## Changes since rc.3
+
+- Apply pinned EX Brand V2.4 application and management UI icon resources. Preserve all existing runtime behavior and release verification gates.
 
 ## Changes since rc.1
 

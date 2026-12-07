@@ -6,7 +6,7 @@
 
 EX CDC is a self-hosted, one-way change capture and synchronization service. It includes native database capture, optional Kafka endpoints, a bounded durable journal, explicit mappings, and an English/Simplified Chinese management UI.
 
-**Version: 0.1.0-rc.3.** The M1–M9 implementation is present. A release candidate is published only after the complete [V1 CI](https://github.com/xzcode/ex-cdc/actions/workflows/ci.yml) passes for the exact source commit and packaged JAR. See [acceptance scope](docs/ACCEPTANCE.md), [release notes](docs/RELEASE_NOTES.md) and [known limits](docs/V1_SCOPE.md). Tested configurations are not a claim that every database version or every source/target pairing is compatible.
+**Version: 0.1.0-rc.4.** The M1–M9 implementation is present. A release candidate is published only after the complete [V1 CI](https://github.com/xzcode/ex-cdc/actions/workflows/ci.yml) passes for the exact source commit and packaged JAR. See [acceptance scope](docs/ACCEPTANCE.md), [release notes](docs/RELEASE_NOTES.md) and [known limits](docs/V1_SCOPE.md). Tested configurations are not a claim that every database version or every source/target pairing is compatible.
 
 ## Connectors
 
@@ -36,7 +36,7 @@ docker compose up -d --build
 
 Open **http://127.0.0.1:8080** and enter the admin token from `.env`. Create source and target connections, test their roles, create a task, validate its mapping and start it. Database resources, publications/slots and Kafka topics must already exist. Credentials are encrypted in the control store; the separate deployment key is required to reopen that store. The Compose container uses UID 10001, a read-only root filesystem and a persistent `/data` volume. Database hosts in container connections must be reachable from that container; `127.0.0.1` means the CDC container itself.
 
-For a downloaded release JAR, Java 21 is sufficient. Configure `CDC_MODE=server`, `CDC_DATA_DIR`, `CDC_ADMIN_TOKEN` and either `CDC_MASTER_KEY` or a protected `CDC_MASTER_KEY_FILE`; run `java -jar ex-cdc-0.1.0-rc.3.jar`. Binding defaults to loopback. [RUNBOOK.md](docs/RUNBOOK.md) contains complete JAR, API, TLS, backup and recovery instructions.
+For a downloaded release JAR, Java 21 is sufficient. Configure `CDC_MODE=server`, `CDC_DATA_DIR`, `CDC_ADMIN_TOKEN` and either `CDC_MASTER_KEY` or a protected `CDC_MASTER_KEY_FILE`; run `java -jar ex-cdc-0.1.0-rc.4.jar`. Binding defaults to loopback. [RUNBOOK.md](docs/RUNBOOK.md) contains complete JAR, API, TLS, backup and recovery instructions.
 
 ## Build and run a single task
 
@@ -48,7 +48,7 @@ npm --prefix cdc-web run build
 mvn -B -ntp clean verify
 CDC_RUN=true CDC_TASK_FILE=/absolute/path/task.json \
   CDC_DATA_DIR=/absolute/path/task-state \
-  java -jar cdc-server/target/cdc-server-0.1.0-rc.3.jar
+  java -jar cdc-server/target/cdc-server-0.1.0-rc.4.jar
 ```
 
 Start with an [example task](examples/tasks), replace its explicit configuration placeholders, and protect the resulting file. `CDC_PREFLIGHT_ONLY=true` validates prerequisites without starting capture. A task captures one table, collection or topic; managed mode has no fixed active task-count cap. Actual concurrency depends on host resources and endpoint ownership.
